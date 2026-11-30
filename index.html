@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1071,10 +1073,10 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Varian / Paket Pilihan</label>
                     <select id="order-variant" onchange="updateTotalPrice()" class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                        <option value="Varian Amis Wangi (30ml)" data-price="65000">Varian Amis Wangi (30ml) - Rp 35.000</option>
-                        <option value="Varian Buah Segar (30ml)" data-price="65000">Varian Buah Segar (30ml) - Rp 35.000</option>
-                        <option value="Biang Spesial Galatama (30ml)" data-price="85000">Biang Spesial Galatama (30ml) - Rp 35.000</option>
-                        <option value="Paket Hemat Komplit (3 Botol + Bonus)" data-price="100000">Paket Hemat Komplit (3 Botol + Bonus) - Rp 165.000</option>
+                        <option value="Varian Amis Wangi (30ml)" data-price="65000">Varian Amis Wangi (30ml) - Rp 65.000</option>
+                        <option value="Varian Buah Segar (30ml)" data-price="65000">Varian Buah Segar (30ml) - Rp 65.000</option>
+                        <option value="Biang Spesial Galatama (30ml)" data-price="85000">Biang Spesial Galatama (30ml) - Rp 85.000</option>
+                        <option value="Paket Hemat Komplit (3 Botol + Bonus)" data-price="165000">Paket Hemat Komplit (3 Botol + Bonus) - Rp 165.000</option>
                     </select>
                 </div>
 
@@ -1140,9 +1142,9 @@
         // KONFIGURASI TOKO RESMI ESSENBABONPREMIUM (Ubah URL di sini saja)
         // =====================================================================
         const STORE_CONFIG = {
-            whatsappNumber: "6281234567890",
-            shopeeUrl: "https://id.shp.ee/vGxdNDPG?share_channel_code=1",
-            tiktokShopUrl: " https://vt.tiktok.com/ZS9PELgWdMguD-vwiqA/"
+            whatsappNumber: "6281585576898",
+            shopeeUrl: "https://s.shopee.co.id/6AmzMnOPmx?share_channel_code=1",
+            tiktokShopUrl: "https://id.shp.ee/vGxdNDPG?share_channel_code=1"
         };
         const ADMIN_WA_NUMBER = STORE_CONFIG.whatsappNumber;
 
@@ -1306,7 +1308,7 @@
 Mohon info ongkir & total tagihannya ya Min. Terima kasih! 🎣`;
 
             const encodedMessage = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${wa.me//6281585576898}`;
+            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodedMessage}`;
             window.open(waUrl, '_blank', 'noopener,noreferrer');
             closeOrderModal();
         }
