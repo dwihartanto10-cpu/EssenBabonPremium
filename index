@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EssenBabonPremium - Solusi Anti Boncos Segala Ikan & Segala Cuaca</title>
+    <meta name="description" content="EssenBabonPremium adalah biang essen pancing konsentrat tinggi untuk segala jenis ikan air tawar (Mas, Lele, Patin, Nila, Bawal). Ampuh segala cuaca dan media umpan. Bisa COD!">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#090D16',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                        'ripple': 'ripple 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(16, 185, 129, 0.7)' },
+                            '70%': { boxShadow: '0 0 0 15px rgba(16, 185, 129, 0)' },
+                        },
+                        ripple: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0.8' },
+                            '100%': { transform: 'scale(1.8)', opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle water background & utilities */
+        .bg-water-pattern {
+            background-color: #0F172A;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+                radial-gradient(at 85% 30%, rgba(245, 158, 11, 0.08) 0px, transparent 45%),
+                radial-gradient(at 50% 85%, rgba(16, 185, 129, 0.1) 0px, transparent 55%);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+        }
+        /* Hide scrollbar for clean horizontal scroll on mobile if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-900 overflow-x-hidden">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-fire text-amber-300 animate-pulse"></i>
+            <span>PROMO HARI INI: <strong>Bisa COD (Bayar di Tempat)</strong> Seluruh Indonesia + Gratis E-Book Racikan Umpan Juara!</span>
+        </span>
+    </div>
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-fish-fins text-slate-900 text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+                            Essen<span class="text-emerald-400">Babon</span><span class="text-amber-400">Premium</span>
+                        </span>
+                        <span class="text-[10px] text-slate-400 tracking-widest uppercase font-semibold mt-0.5">Biang Murni Konsentrat</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#keunggulan" class="hover:text-emerald-400 transition-colors">Keunggulan</a>
+                    <a href="#varian" class="hover:text-emerald-400 transition-colors">Varian Aroma</a>
+                    <a href="#cara-pakai" class="hover:text-emerald-400 transition-colors">Cara Pakai</a>
+                    <a href="#testimoni" class="hover:text-emerald-400 transition-colors">Testimoni</a>
+                    <a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openOrderModal('Paket Hemat Komplit (3 Botol)', 165000)" class="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Pesan Sekarang</span>
+                    </button>
+                    
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-emerald-400 border border-slate-700">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#keunggulan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Keunggulan Produk</a>
+            <a href="#varian" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Katalog Varian Aroma</a>
+            <a href="#cara-pakai" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Panduan Takaran Pakai</a>
+            <a href="#testimoni" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Testimoni & Galeri Strike</a>
+            <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400">Tanya Jawab (FAQ)</a>
+            <div class="pt-2">
+                <button onclick="openOrderModal('Paket Hemat Komplit (3 Botol)', 165000)" class="w-full flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 rounded-xl shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Pesan Sekarang (Bisa COD)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative bg-water-pattern pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <!-- Decorative Water Bubbles SVG Background -->
+        <div class="absolute inset-0 pointer-events-none opacity-25">
+            <div class="absolute top-20 left-10 w-4 h-4 rounded-full border border-emerald-400 animate-ping"></div>
+            <div class="absolute top-40 right-1/4 w-6 h-6 rounded-full border border-teal-300 animate-pulse"></div>
+            <div class="absolute bottom-24 left-1/3 w-3 h-3 rounded-full bg-emerald-400/40 animate-bounce"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Formula Biang Murni 100% Tanpa Campuran Air</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] text-white leading-[1.15] tracking-tight mb-6">
+                        Solusi Anti Boncos! <br class="hidden sm:inline">
+                        Rahasia Umpan <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Cepat Dilirik</span> &amp; <span class="text-amber-400">Strike Bertubi-tubi</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Cukup 3–7 tetes <strong class="text-white">EssenBabonPremium</strong>, aroma langsung menyebar merangsang nafsu makan ikan babon maupun ikan rame. Terbukti ampuh di kolam harian, galatama, pelampungan, hingga sungai liar di segala kondisi cuaca!
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-4">
+                        <button onclick="openOrderModal('Konsultasi / Order EssenBabonPremium', 65000)" class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/25 transition-all hover:-translate-y-1 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Beli via WhatsApp</span>
+                        </button>
+                        <a href="#varian" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-800/90 hover:bg-slate-700 text-white font-semibold text-base px-7 py-4 rounded-2xl border border-slate-700 hover:border-emerald-500/50 transition-all">
+                            <i class="fa-solid fa-flask text-emerald-400"></i>
+                            <span>Cek Varian Aroma</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Marketplace Buttons (Shopee & TikTok Shop) -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
+                        <span class="text-xs text-slate-400 font-medium w-full sm:w-auto">Atau checkout pakai voucher gratis ongkir:</span>
+                        <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#EE4D2D] hover:bg-[#ff5b3b] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-[#EE4D2D]/25 transition-all hover:-translate-y-0.5">
+                            <!-- Shopee Bag SVG Icon -->
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.5 7.5h-2.6C16.6 4.9 14.5 3 12 3S7.4 4.9 7.1 7.5H4.5c-.8 0-1.5.7-1.5 1.5v10.5C3 20.9 4.1 22 5.5 22h13c1.4 0 2.5-1.1 2.5-2.5V9c0-.8-.7-1.5-1.5-1.5zM12 4.8c1.6 0 2.9 1.2 3.2 2.7H8.8c.3-1.5 1.6-2.7 3.2-2.7zm2.2 11.4c-.4.9-1.3 1.4-2.4 1.4-1.2 0-2.2-.5-2.7-1.3-.2-.3-.1-.7.2-.9.3-.2.7-.1.9.2.3.5.9.8 1.6.8.6 0 1.1-.3 1.3-.7.2-.4 0-.8-.5-1.1l-1.3-.6c-1-.4-1.6-1.2-1.5-2.1.1-1 .9-1.8 2.1-1.9 1-.1 1.9.3 2.4 1 .2.3.1.7-.2.9-.3.2-.7.1-.9-.2-.3-.4-.8-.6-1.3-.5-.5 0-.9.3-.9.7 0 .4.3.7.8.9l1.3.6c1.1.5 1.7 1.4 1.4 2.8z"/>
+                            </svg>
+                            <span>Order di Shopee</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.18)] transition-all hover:-translate-y-0.5">
+                            <!-- TikTok SVG Icon -->
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#25F4EE" transform="translate(-0.6, -0.4)"/>
+                                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#FE2C55" transform="translate(0.6, 0.4)"/>
+                                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#FFFFFF"/>
+                            </svg>
+                            <span>Order di TikTok Shop</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto lg:mx-0 pt-4 border-t border-slate-800/80 text-left">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm font-medium text-slate-300 leading-tight">Bisa COD Bayar di Tempat</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-cloud-sun-rain"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm font-medium text-slate-300 leading-tight">Ampuh Segala Cuaca &amp; Air</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <span class="text-xs sm:text-sm font-medium text-slate-300 leading-tight">12.400+ Botol Terjual</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Product Mockup 3D CSS/SVG Illustration -->
+                <div class="lg:col-span-5 flex justify-center items-center relative">
+                    <!-- Glowing Emerald Aura behind bottle -->
+                    <div class="absolute w-72 h-72 sm:w-80 sm:h-80 bg-emerald-500/25 rounded-full blur-3xl"></div>
+                    <div class="absolute w-56 h-56 border-2 border-emerald-400/20 rounded-full animate-ripple"></div>
+                    <div class="absolute w-56 h-56 border-2 border-amber-400/20 rounded-full animate-ripple" style="animation-delay: 1.5s;"></div>
+
+                    <!-- Floating Bottle Container -->
+                    <div class="relative animate-float z-10 flex flex-col items-center">
+                        <!-- Custom High-Detail 3D Dropper Bottle SVG -->
+                        <svg class="w-64 sm:w-72 h-auto drop-shadow-[0_25px_35px_rgba(16,185,129,0.35)]" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <!-- Bottle Glass Gradient -->
+                                <linearGradient id="bottleGlass" x1="80" y1="120" x2="240" y2="380" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#1E293B"/>
+                                    <stop offset="30%" stop-color="#0F172A"/>
+                                    <stop offset="70%" stop-color="#064E3B"/>
+                                    <stop offset="100%" stop-color="#022C22"/>
+                                </linearGradient>
+                                <!-- Liquid Glow Gradient -->
+                                <linearGradient id="liquidEmerald" x1="90" y1="170" x2="230" y2="375" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.9"/>
+                                    <stop offset="50%" stop-color="#059669" stop-opacity="0.95"/>
+                                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85"/>
+                                </linearGradient>
+                                <!-- Gold Accent Gradient -->
+                                <linearGradient id="goldCap" x1="115" y1="75" x2="205" y2="115" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FDE68A"/>
+                                    <stop offset="45%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#B45309"/>
+                                </linearGradient>
+                                <!-- Pipette Rubber Bulb -->
+                                <linearGradient id="rubberBulb" x1="130" y1="15" x2="190" y2="80" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#334155"/>
+                                    <stop offset="50%" stop-color="#0F172A"/>
+                                    <stop offset="100%" stop-color="#020617"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Water Splash Ring Back -->
+                            <path d="M45 350C25 320 55 290 80 315M275 350C295 320 265 290 240 315" stroke="#34D399" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                            <circle cx="52" cy="275" r="5" fill="#6EE7B7" opacity="0.8"/>
+                            <circle cx="270" cy="260" r="6" fill="#34D399" opacity="0.7"/>
+                            <circle cx="38" cy="315" r="3.5" fill="#A7F3D0"/>
+                            <circle cx="282" cy="310" r="4" fill="#FBBF24"/>
+
+                            <!-- Rubber Dropper Top -->
+                            <path d="M136 42C136 24 146 14 160 14C174 14 184 24 184 42V76H136V42Z" fill="url(#rubberBulb)"/>
+                            <path d="M144 26C144 20 150 18 155 18" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Gold Ribbed Cap -->
+                            <rect x="122" y="74" width="76" height="34" rx="6" fill="url(#goldCap)"/>
+                            <line x1="132" y1="76" x2="132" y2="106" stroke="#78350F" stroke-width="2" opacity="0.4"/>
+                            <line x1="146" y1="76" x2="146" y2="106" stroke="#78350F" stroke-width="2" opacity="0.4"/>
+                            <line x1="160" y1="76" x2="160" y2="106" stroke="#78350F" stroke-width="2" opacity="0.4"/>
+                            <line x1="174" y1="76" x2="174" y2="106" stroke="#78350F" stroke-width="2" opacity="0.4"/>
+                            <line x1="188" y1="76" x2="188" y2="106" stroke="#78350F" stroke-width="2" opacity="0.4"/>
+
+                            <!-- Bottle Shoulder & Body -->
+                            <path d="M128 108H192L224 148C230 156 232 165 232 175V360C232 376 219 388 203 388H117C101 388 88 376 88 360V175C88 165 90 156 96 148L128 108Z" fill="url(#bottleGlass)" stroke="#34D399" stroke-width="2" stroke-opacity="0.5"/>
+
+                            <!-- Inner Glowing Liquid -->
+                            <path d="M95 185C120 175 145 192 175 182C198 174 215 180 225 185V358C225 370 215 380 202 380H118C105 380 95 370 95 358V185Z" fill="url(#liquidEmerald)"/>
+
+                            <!-- Glass Specular Highlights -->
+                            <path d="M104 165V355" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.22"/>
+                            <path d="M216 175V345" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+
+                            <!-- Product Label Sticker -->
+                            <rect x="94" y="205" width="132" height="135" rx="8" fill="#090D16" fill-opacity="0.92" stroke="#F59E0B" stroke-width="1.5"/>
+                            <!-- Label Top Gold Strip -->
+                            <rect x="94" y="205" width="132" height="22" rx="4" fill="#F59E0B"/>
+                            <text x="160" y="220" text-anchor="middle" fill="#090D16" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" letter-spacing="1.2">100% BIANG MURNI</text>
+                            
+                            <!-- Label Brand Name -->
+                            <text x="160" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17">ESSEN BABON</text>
+                            <text x="160" y="271" text-anchor="middle" fill="#10B981" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15" letter-spacing="2">PREMIUM</text>
+                            
+                            <!-- Fish Emblem on Label -->
+                            <path d="M135 292C148 282 172 282 185 292C172 302 148 302 135 292ZM185 292L194 285V299L185 292Z" fill="#F59E0B"/>
+                            
+                            <!-- Label Bottom Info -->
+                            <text x="160" y="317" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-weight="600" font-size="8.5">SEGALA IKAN &amp; CUACA</text>
+                            <text x="160" y="331" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-weight="700" font-size="9">NETTO: 30 ML</text>
+
+                            <!-- Dynamic Foreground Water Splash -->
+                            <path d="M65 370C95 395 225 395 255 370C235 405 85 405 65 370Z" fill="#10B981" opacity="0.75"/>
+                            <path d="M78 355C60 340 50 315 62 298C64 322 76 340 92 350" fill="#6EE7B7" opacity="0.85"/>
+                            <path d="M242 355C260 340 270 315 258 298C256 322 244 340 228 350" fill="#34D399" opacity="0.85"/>
+                        </svg>
+
+                        <!-- Floating Badge on Mockup -->
+                        <div class="glass-card px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-3 -mt-6 border border-emerald-500/40">
+                            <div class="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-slate-950 font-bold text-sm">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Rating 4.9 / 5.0</p>
+                                <p class="text-[11px] text-emerald-400">Teruji di 500+ Kolam Lomba</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MASALAH & SOLUSI -->
+    <section class="py-16 sm:py-24 bg-slate-950/70 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Kenapa Sering Zonk Saat Mancing?</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    Jangan Biarkan Modal Umpan &amp; Tiket Lomba Terbuang Sia-Sia!
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Kolom Masalah -->
+                <div class="bg-slate-900/90 border border-rose-500/25 rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-face-tired"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">Masalah Pemancing</h3>
+                            <p class="text-xs text-rose-400 font-medium">Penyebab Utama Pulang Tangan Kosong</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-slate-300 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Umpan Dicuekin Ikan:</strong> Ikan hanya lewat di lapak tanpa menyentuh kail karena aroma umpan kalah saing dengan lapak sebelah.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Ikan Mogok Makan Saat Cuaca Ekstrem:</strong> Air tiba-tiba dingin habis hujan atau terik matahari membuat ikan malas menyambar umpan.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Essen Pasaran Terlalu Encer:</strong> Banyak campuran air/pelarut sehingga aroma cepat hilang di dalam air dan malah bikin ikan kabur (overdosis).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-xmark text-rose-500 mt-1 shrink-0"></i>
+                            <span><strong>Boros Beli Banyak Botol:</strong> Beda jenis ikan dan beda kolam harus beli essen berbeda-beda.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Solusi -->
+                <div class="bg-gradient-to-br from-slate-800/90 to-emerald-950/40 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl shadow-emerald-950/50">
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-slate-950 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Terbukti Ampuh
+                    </div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">Solusi EssenBabonPremium</h3>
+                            <p class="text-xs text-emerald-400 font-medium">Formula Biang Murni Pengumpul Ikan</p>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 text-slate-200 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0"></i>
+                            <span><strong>Atraktan Pengumpul Cepat:</strong> Mengandung asam amino &amp; biang konsentrat tinggi yang mengunci titik kumpul ikan di lapak Anda.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0"></i>
+                            <span><strong>Stabil di Segala Suhu &amp; PH Air:</strong> Tetap bekerja optimal baik air hijau, keruh, cokelat, siang panas maupun hujan malam.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0"></i>
+                            <span><strong>Merangsang Saraf Penciuman Babon:</strong> Ikan babon/indukan yang biasanya hati-hati jadi lebih agresif menyambar umpan.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0"></i>
+                            <span><strong>1 Botol Multifungsi:</strong> Hemat biaya karena masuk ke semua jenis media umpan dan beragam target ikan air tawar.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KEUNGGULAN UTAMA (4 KARTU) -->
+    <section id="keunggulan" class="py-16 sm:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Keunggulan Utama</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    4 Alasan Pemancing Juara Memilih <span class="text-emerald-400">EssenBabonPremium</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Diracik oleh praktisi mancing lomba &amp; galatama berpengalaman dengan bahan biang impor pilihan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card rounded-3xl p-6 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5">Cepat Mengundang Ikan</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Aroma biang menyebar cepat secara vertikal dan horizontal di berbagai kedalaman air, mempercepat ikan ngumpul di lapak Anda.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card rounded-3xl p-6 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-fish"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5">Semua Jenis Ikan</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Sangat efektif untuk target Ikan Mas, Lele, Patin, Nila, Mujair, Bawal, hingga Gurame baik ukuran rame maupun indukan babon.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card rounded-3xl p-6 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5">Segala Media Umpan</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Mudah menyatu sempurna pada media pelet, aci/ongol-ongol, lumut, cacing, ulat hongkong, roti tawar, maupun umpan putih kukus.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card rounded-3xl p-6 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-lime-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-cloud-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5">Tahan Segala Cuaca</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Karakter aroma tidak mudah pecah meski kondisi air keruh, berarus, air hijau bau, siang terik, ataupun saat turun hujan deras.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KATALOG VARIAN & HARGA -->
+    <section id="varian" class="py-16 sm:py-24 bg-slate-950/80 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Pilih Sesuai Medan &amp; Target</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    Katalog Varian <span class="text-emerald-400">EssenBabonPremium</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Setiap botol berisi 30ml biang murni kental (bisa untuk 15–25 kali turun mancing). Klik tombol pesan untuk order cepat via WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                
+                <!-- Varian 1: Amis Wangi -->
+                <div class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400">Best Seller Harian</span>
+                            <span class="text-xs text-slate-400 font-medium">30 ml</span>
+                        </div>
+                        
+                        <!-- Bottle Visual Accent Emerald -->
+                        <div class="h-36 rounded-2xl bg-gradient-to-b from-emerald-950/60 to-slate-900 border border-emerald-500/20 flex items-center justify-center mb-5 relative overflow-hidden">
+                            <div class="w-16 h-24 rounded-xl bg-gradient-to-b from-emerald-400 to-teal-700 shadow-lg shadow-emerald-500/30 flex flex-col items-center justify-center border border-emerald-300/40 relative">
+                                <div class="w-8 h-3 bg-amber-400 rounded-t-sm -mt-6 mb-2"></div>
+                                <span class="text-[8px] font-extrabold text-slate-950 bg-amber-400 px-1.5 rounded">AMIS WANGI</span>
+                                <i class="fa-solid fa-fish-fins text-white text-lg mt-1.5"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Varian Amis Wangi</h3>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+                            Perpaduan biang tenggiri, udang, dan wangi gurih lembut. Sangat disukai ikan pelampungan &amp; harian.
+                        </p>
+                        
+                        <div class="bg-slate-800/70 rounded-xl p-3 mb-5">
+                            <p class="text-[11px] text-slate-400 uppercase font-semibold mb-1">Target Ikan Dominan:</p>
+                            <p class="text-xs text-emerald-300 font-bold">Ikan Mas, Nila, Mujair, Tombro</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-4">
+                            <span class="text-xs text-slate-500 line-through">Rp 95.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-2xl text-white">Rp 65.000</span>
+                                <span class="text-xs text-slate-400">/ botol</span>
+                            </div>
+                        </div>
+                        <button onclick="openOrderModal('Varian Amis Wangi (30ml)', 65000)" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 text-white hover:text-slate-950 font-bold text-sm border border-emerald-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Pesan Varian Ini</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Varian 2: Buah Segar -->
+                <div class="bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-400">Cuaca Panas / Siang</span>
+                            <span class="text-xs text-slate-400 font-medium">30 ml</span>
+                        </div>
+                        
+                        <!-- Bottle Visual Accent Amber/Fruity -->
+                        <div class="h-36 rounded-2xl bg-gradient-to-b from-amber-950/50 to-slate-900 border border-amber-500/20 flex items-center justify-center mb-5 relative overflow-hidden">
+                            <div class="w-16 h-24 rounded-xl bg-gradient-to-b from-amber-400 to-orange-600 shadow-lg shadow-amber-500/30 flex flex-col items-center justify-center border border-amber-200/40 relative">
+                                <div class="w-8 h-3 bg-slate-900 rounded-t-sm -mt-6 mb-2"></div>
+                                <span class="text-[8px] font-extrabold text-amber-300 bg-slate-900 px-1.5 rounded">BUAH SEGAR</span>
+                                <i class="fa-solid fa-droplet text-white text-lg mt-1.5"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-white mb-2">Varian Buah Segar</h3>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+                            Ekstrak buah tropis tajam (nangka, kweni, pisang ambon) yang menyegarkan di kondisi air hijau dan terik.
+                        </p>
+                        
+                        <div class="bg-slate-800/70 rounded-xl p-3 mb-5">
+                            <p class="text-[11px] text-slate-400 uppercase font-semibold mb-1">Target Ikan Dominan:</p>
+                            <p class="text-xs text-amber-300 font-bold">Patin, Bawal, Ikan Mas Rame</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-4">
+                            <span class="text-xs text-slate-500 line-through">Rp 95.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-2xl text-white">Rp 65.000</span>
+                                <span class="text-xs text-slate-400">/ botol</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="openOrderModal('Varian Amis Wangi (30ml)', 65000)" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 text-white hover:text-slate-950 font-bold text-sm border border-emerald-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Pesan via WA (COD)</span>
+                            </button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-[#EE4D2D]/15 hover:bg-[#EE4D2D] text-[#ff7b61] hover:text-white border border-[#EE4D2D]/40 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Shopee</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-500/40 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                    <span>TikTok Shop</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Galatama -->
+                <div id="panel-galatama" class="dosage-panel hidden grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 text-center bg-slate-900/90 rounded-2xl p-6 border border-slate-800">
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Dosis Galatama</span>
+                        <div class="font-display font-extrabold text-4xl sm:text-5xl text-white my-2">8 – 15 <span class="text-xl text-amber-400">Tetes</span></div>
+                        <p class="text-xs text-slate-400">Per 2 sdm aci / 1 mangkuk pelet bom</p>
+                    </div>
+                    <div class="md:col-span-8 space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white">Cara Racik Galatama Lele, Patin &amp; Mas Indukan:</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span><strong>Media Aci / Ongol-ongol:</strong> Campurkan 8–12 tetes essen ke dalam air sebelum dimasak bersama tepung tapioka/sagu agar aroma matang menyatu sempurna.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span><strong>Media Alam (Cacing/Ulat/Jangkrik):</strong> Teteskan 5–8 tetes ke wadah media, kocok pelan dan diamkan 5 menit sebelum dipasang ke kail.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Gunakan varian <em>Biang Spesial Galatama</em> untuk melawan aroma essen lawan di kolam yang sering dipakai lomba.</span>
+                            </li>
+                        </ul>
+                        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5"></i>
+                            <span><strong>Trik Juara:</strong> Teteskan 1 tetes langsung pada umpan di kail sesaat sebelum lemparan pertama (bom pengumpul).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Liar -->
+                <div id="panel-liar" class="dosage-panel hidden grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 text-center bg-slate-900/90 rounded-2xl p-6 border border-slate-800">
+                        <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Dosis Alam Liar</span>
+                        <div class="font-display font-extrabold text-4xl sm:text-5xl text-white my-2">3 – 5 <span class="text-xl text-amber-400">Tetes</span></div>
+                        <p class="text-xs text-slate-400">Untuk lumut, cacing, atau pelet bom</p>
+                    </div>
+                    <div class="md:col-span-8 space-y-4">
+                        <h3 class="font-display font-bold text-xl text-white">Cara Racik Spot Liar (Sungai, Danau, Waduk, Rawa):</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span><strong>Media Lumut (Nila / Mujair):</strong> Teteskan 3–5 tetes EssenBabonPremium ke baskom air lumut (bisa dicampur sedikit garam halus/vanili), aduk merata.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span><strong>Media Pelet / Roti (Bawal / Patin / Tawes):</strong> Teteskan 5 tetes ke air seduhan pelet sebelum dibentuk bulatan.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Ikan liar sangat sensitif terhadap bau kimia menyengat—gunakan dosis rendah agar terkesan alami.</span>
+                            </li>
+                        </ul>
+                        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 flex items-start gap-2.5">
+                            <i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i>
+                            <span><strong>Keunggulan di Spot Liar:</strong> Jejak aroma membantu ikan liar menemukan posisi umpan Anda lebih cepat meski air berarus atau keruh.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONI & GALERI STRIKE -->
+    <section id="testimoni" class="py-16 sm:py-24 bg-slate-950/70 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Bukti Nyata Di Lapangan</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    Kata Mereka yang Sudah Merasakan <span class="text-amber-400">Sensasi Strike</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Ribuan pemancing harian, galatama, hingga pemancing liar dari Sabang sampai Merauke telah membuktikannya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Testimoni 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- Catch Visual Banner -->
+                        <div class="h-44 bg-gradient-to-br from-emerald-900 via-slate-800 to-slate-900 relative p-4 flex flex-col justify-between border-b border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full">JUARA 1 PELAMPUNGAN</span>
+                                <span class="text-xs text-slate-300 font-semibold"><i class="fa-solid fa-weight-hanging text-amber-400 mr-1"></i>Total 24,5 Kg</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-auto">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-2xl shrink-0">
+                                    <i class="fa-solid fa-fish-fins"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-sm">Ikan Mas Babon 3,8 Kg</p>
+                                    <p class="text-xs text-emerald-400">Pakai Varian Amis Wangi (5 Tetes)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex text-amber-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm italic leading-relaxed mb-4">
+                                "Awalnya ragu karena kolam abis diguyur hujan deras, tetangga lapak pada bengong. Pas nyoba EssenBabonPremium 5 tetes di umpan putih, pelampung langsung neter sampai naik induk 3,8 kg!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-sm text-white">KD</div>
+                        <div>
+                        <div class="mb-4">
+                            <span class="text-xs text-slate-500 line-through">Rp 95.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-2xl text-white">Rp 65.000</span>
+                                <span class="text-xs text-slate-400">/ botol</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="openOrderModal('Varian Buah Segar (30ml)', 65000)" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 text-white hover:text-slate-950 font-bold text-sm border border-emerald-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Pesan via WA (COD)</span>
+                            </button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-[#EE4D2D]/15 hover:bg-[#EE4D2D] text-[#ff7b61] hover:text-white border border-[#EE4D2D]/40 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Shopee</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-500/40 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                    <span>TikTok Shop</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-purple-900/80 via-slate-800 to-slate-900 relative p-4 flex flex-col justify-between border-b border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-purple-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">GALATAMA LELE</span>
+                                <span class="text-xs text-slate-300 font-semibold"><i class="fa-solid fa-trophy text-amber-400 mr-1"></i>Induk Terberat</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-auto">
+                                <div class="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-2xl shrink-0">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-sm">Lele Master 6,2 Kg</p>
+                                    <p class="text-xs text-purple-300">Pakai Biang Spesial Galatama</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex text-amber-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm italic leading-relaxed mb-4">
+                                "Biangnya kentel banget, beda sama essen murahan yang encer. Dicampur ke media cacing &amp; ulat hongkong, baru 10 menit lempar langsung diseret babon ke tengah kolam. Mantap pol!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-purple-600 flex items-center justify-center font-bold text-sm text-white">MW</div>
+                        <div>
+                        <div class="mb-4">
+                            <span class="text-xs text-slate-500 line-through">Rp 120.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-2xl text-white">Rp 85.000</span>
+                                <span class="text-xs text-slate-400">/ botol</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="openOrderModal('Biang Spesial Galatama (30ml)', 85000)" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 text-white hover:text-slate-950 font-bold text-sm border border-emerald-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Pesan via WA (COD)</span>
+                            </button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-[#EE4D2D]/15 hover:bg-[#EE4D2D] text-[#ff7b61] hover:text-white border border-[#EE4D2D]/40 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Shopee</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-500/40 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                    <span>TikTok Shop</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-amber-900/70 via-slate-800 to-slate-900 relative p-4 flex flex-col justify-between border-b border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full">HARIAN PATIN &amp; BAWAL</span>
+                                <span class="text-xs text-slate-300 font-semibold"><i class="fa-solid fa-fire text-amber-400 mr-1"></i>Strike 19 Ekor</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-auto">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-2xl shrink-0">
+                                    <i class="fa-solid fa-droplet"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-sm">Patin &amp; Bawal Rame</p>
+                                    <p class="text-xs text-amber-300">Pakai Varian Buah Segar</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex text-amber-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm italic leading-relaxed mb-4">
+                                "Pesan paket komplit 3 botol via COD, 2 hari langsung sampai Bekasi. Kemarin siang terik coba varian buah segar di pelet bom, bawal sama patin ngumpul di lapak saya semua!"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center font-bold text-sm text-white">BH</div>
+                        <div>
+                        <div class="mb-4">
+                            <span class="text-xs text-slate-400 line-through">Rp 215.000</span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-3xl text-amber-400">Rp 165.000</span>
+                                <span class="text-xs text-slate-300">/ 3 botol</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="openOrderModal('Paket Hemat Komplit (3 Botol + Bonus)', 165000)" class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Ambil Paket via WA</span>
+                            </button>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-[#EE4D2D] hover:bg-[#ff5b3b] text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Shopee</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-400/50 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                    <span>TikTok Shop</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimoni 4 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-cyan-900/80 via-slate-800 to-slate-900 relative p-4 flex flex-col justify-between border-b border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-cyan-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full">SPOT LIAR WADUK</span>
+                                <span class="text-xs text-slate-300 font-semibold"><i class="fa-solid fa-water text-cyan-400 mr-1"></i>Media Lumut</span>
+                            </div>
+                            <div class="flex items-center gap-3 my-auto">
+                                <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-2xl shrink-0">
+                                    <i class="fa-solid fa-fish"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-sm">Nila Babon 4 Jari–5 Jari</p>
+                                    <p class="text-xs text-cyan-300">Pakai Amis Wangi (3 Tetes)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="flex text-amber-400 text-xs gap-1 mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-sm italic leading-relaxed mb-4">
+                                "Buat mancing nila liar di Waduk Jatiluhur pakai lumut cuma 3 tetes aja udah gacor banget. Ikan nila babon cepat nyamber dan gak bikin ikan kabur. Hemat banget sebotol awet berbulan-bulan."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-cyan-600 flex items-center justify-center font-bold text-sm text-white">AR</div>
+                        <div>
+                            <p class="text-sm font-bold text-white">Pak Asep Rohman</p>
+                            <p class="text-xs text-slate-400">Angler Liar – Purwakarta</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ (PERTANYAAN UMUM) -->
+    <section id="faq" class="py-16 sm:py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Tanya Jawab</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+                    Pertanyaan yang Sering Diajukan
+                </h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">Apakah essen ini bikin ikan kabur atau overdosis?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-emerald-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-1" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/70 pt-3">
+                        <strong>Tidak, selama mengikuti panduan takaran!</strong> EssenBabonPremium diracik dengan kadar pengikat aroma yang seimbang (food grade &amp; atraktan alami ikan), sehingga tidak menimbulkan bau kimia menyengat yang membuat ikan takut. Mulailah dari dosis rendah (3–5 tetes untuk harian) dan sesuaikan bertahap.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">Berapa lama masa kedaluwarsa (expired) EssenBabonPremium?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-emerald-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-2" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/70 pt-3">
+                        Karena menggunakan <strong>100% biang murni tanpa campuran air</strong>, EssenBabonPremium tahan hingga <strong>2 tahun</strong> setelah botol dibuka. Cukup simpan di tempat sejuk/suhu ruang dan hindari paparan sinar matahari langsung secara terus-menerus agar kualitas aromanya tetap tajam.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">Apakah bisa bayar di tempat (COD) ke seluruh Indonesia?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-emerald-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-3" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/70 pt-3">
+                        <strong>Bisa banget!</strong> Kami melayani pengiriman COD (Bayar di Tempat saat paket sampai di tangan Anda) ke seluruh wilayah Indonesia (Jawa, Sumatera, Kalimantan, Sulawesi, Bali, hingga Papua) melalui ekspedisi J&amp;T, JNE, dan SiCepat. Packing dijamin aman berlapis bubble wrap tebal anti bocor.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer">
+                        <span class="font-display font-bold text-base sm:text-lg text-white">Apakah aman dicampur dengan essen lain atau pasta?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-chevron-down text-emerald-400 transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-content-4" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-slate-800/70 pt-3">
+                        <strong>Sangat aman dan fleksibel!</strong> EssenBabonPremium bisa berdiri sendiri sebagai essen utama maupun dijadikan <em>booster/penguat</em> yang dikombinasikan dengan pasta pancing, biang sereh, melati, atau essen andalan Anda sebelumnya.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-emerald-900/90 via-slate-800 to-slate-900 border border-emerald-500/40 p-8 sm:p-12 text-center relative overflow-hidden shadow-2xl">
+            <div class="relative z-10">
+                <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold px-3.5 py-1 rounded-full mb-4">
+                    STOK BATCH MINGGU INI TERBATAS
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+                    Siap Jadi Pusat Perhatian di Lapak Kolam Berikutnya?
+                </h2>
+                <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base mb-8">
+                    Pesan sekarang sebelum kehabisan promo harga spesial &amp; bonus e-book racikan umpan. Bisa bayar di rumah setelah barang sampai!
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="openOrderModal('Paket Hemat Komplit (3 Botol + Bonus)', 165000)" class="inline-flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl shadow-amber-500/25 transition-all hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Pesan via WhatsApp (COD)</span>
+                    </button>
+                    <a href="#varian" class="inline-flex items-center justify-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-base px-8 py-4 rounded-2xl border border-slate-700 transition-all">
+                        <span>Pilih Varian Satuan</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 pt-14 pb-24 sm:pb-12 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+                <!-- Brand Info -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center">
+                            <i class="fa-solid fa-fish-fins text-slate-900"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            Essen<span class="text-emerald-400">Babon</span><span class="text-amber-400">Premium</span>
+                        </span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed mb-4 max-w-sm">
+                        Produsen biang essen pancing konsentrat murni berkualitas tinggi untuk pemancing harian, lomba pelampungan, galatama, dan mancing alam liar di Indonesia.
+                    </p>
+                    <div class="space-y-1.5 text-xs text-slate-400">
+                        <p><i class="fa-solid fa-location-dot text-emerald-400 w-5"></i> Gudang Produksi &amp; Pengiriman: Bandung, Jawa Barat</p>
+                        <p><i class="fa-solid fa-clock text-emerald-400 w-5"></i> Jam Operasional Admin: 08.00 – 22.00 WIB (Setiap Hari)</p>
+                        <p><i class="fa-brands fa-whatsapp text-emerald-400 w-5"></i> WhatsApp Resmi: +62 812-3456-7890</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#keunggulan" class="hover:text-emerald-400 transition-colors">Keunggulan Produk</a></li>
+                        <li><a href="#varian" class="hover:text-emerald-400 transition-colors">Varian Aroma &amp; Harga</a></li>
+                        <li><a href="#cara-pakai" class="hover:text-emerald-400 transition-colors">Panduan Takaran Pakai</a></li>
+                        <li><a href="#testimoni" class="hover:text-emerald-400 transition-colors">Testimoni &amp; Galeri Strike</a></li>
+                        <li><a href="#faq" class="hover:text-emerald-400 transition-colors">Pertanyaan Umum (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Official Marketplace -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-4">Official Store Marketplace</h4>
+                    <p class="text-xs text-slate-400 mb-4">Lebih suka belanja lewat aplikasi marketplace favorit Anda? Kunjungi toko resmi <strong class="text-slate-200">EssenBabonPremium</strong>:</p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EE4D2D]/20 hover:bg-[#EE4D2D] text-[#ff7b61] hover:text-white border border-[#EE4D2D]/40 font-semibold text-xs transition-all">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Shopee EssenBabonPremium</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-500/40 font-semibold text-xs transition-all">
+                            <i class="fa-brands fa-tiktok"></i>
+                            <span>TikTok Shop EssenBabonPremium</span>
+                        </a>
+                        <a href="https://tokopedia.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-semibold text-xs transition-all">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Tokopedia</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 <strong class="text-slate-300">EssenBabonPremium</strong>. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Salam Satu Hobi • Anti Boncos • Strike Terus!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <button onclick="openOrderModal('Konsultasi / Order Cepat via WA', 65000)" aria-label="Chat WhatsApp" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-extrabold px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-500/40 animate-pulse-glow transition-transform hover:scale-105 cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">Tanya / Order WA</span>
+    </button>
+
+    <!-- 10. MODAL ORDER CEPAT KE WHATSAPP -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            <!-- Close Button -->
+            <button onclick="closeOrderModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white">Form Order Cepat WhatsApp</h3>
+                    <p class="text-xs text-emerald-400">Otomatis terhubung ke Admin Resmi (Bisa COD)</p>
+                </div>
+            </div>
+
+            <form id="quick-order-form" onsubmit="submitOrderToWhatsApp(event)" class="space-y-4">
+                <!-- Varian Terpilih -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Varian / Paket Pilihan</label>
+                    <select id="order-variant" onchange="updateTotalPrice()" class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                        <option value="Varian Amis Wangi (30ml)" data-price="65000">Varian Amis Wangi (30ml) - Rp 65.000</option>
+                        <option value="Varian Buah Segar (30ml)" data-price="65000">Varian Buah Segar (30ml) - Rp 65.000</option>
+                        <option value="Biang Spesial Galatama (30ml)" data-price="85000">Biang Spesial Galatama (30ml) - Rp 85.000</option>
+                        <option value="Paket Hemat Komplit (3 Botol + Bonus)" data-price="165000">Paket Hemat Komplit (3 Botol + Bonus) - Rp 165.000</option>
+                    </select>
+                </div>
+
+                <!-- Jumlah & Metode Bayar -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Jumlah</label>
+                        <input type="number" id="order-qty" min="1" max="50" value="1" onchange="updateTotalPrice()" oninput="updateTotalPrice()" required class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Metode Pembayaran</label>
+                        <select id="order-payment" class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                            <option value="Transfer Bank / QRIS">Transfer Bank / QRIS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Nama Pemesan -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Lengkap Penerima</label>
+                    <input type="text" id="order-name" placeholder="Contoh: Kang Dedi" required class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
+                </div>
+
+                <!-- Alamat Singkat -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Alamat Lengkap / Kecamatan &amp; Kota</label>
+                    <textarea id="order-address" rows="2" placeholder="Contoh: Jl. Merdeka No. 12, Kec. Cibinong, Kab. Bogor" required class="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+                </div>
+
+                <!-- Estimasi Total -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Estimasi Total Harga:</span>
+                    <span id="order-total-display" class="font-display font-extrabold text-lg text-amber-400">Rp 65.000</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Kirim Pesanan ke WhatsApp</span>
+                </button>
+
+                <!-- Opsi Alternatif Checkout via Shopee / TikTok Shop di Modal -->
+                <div class="pt-3 border-t border-slate-800">
+                    <p class="text-[11px] text-center text-slate-400 mb-2.5">Mau pakai voucher Gratis Ongkir / Koin Marketplace?</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="https://shopee.co.id/essenbabonpremium" data-store="shopee" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#EE4D2D] hover:bg-[#ff5b3b] text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Beli di Shopee</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@essenbabonpremium" data-store="tiktok" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-300 hover:text-white border border-cyan-400/50 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-tiktok"></i>
+                            <span>Beli di TikTok Shop</span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERACTIVITY -->
+    <script>
+        // =====================================================================
+        // KONFIGURASI TOKO RESMI ESSENBABONPREMIUM (Ubah URL di sini saja)
+        // =====================================================================
+        const STORE_CONFIG = {
+            whatsappNumber: "6281234567890",
+            shopeeUrl: "https://shopee.co.id/essenbabonpremium",
+            tiktokShopUrl: "https://www.tiktok.com/@essenbabonpremium"
+        };
+        const ADMIN_WA_NUMBER = STORE_CONFIG.whatsappNumber;
+
+        // Sinkronisasi otomatis seluruh tautan Shopee & TikTok Shop di halaman
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[data-store="shopee"]').forEach(el => {
+                el.href = STORE_CONFIG.shopeeUrl;
+            });
+            document.querySelectorAll('a[data-store="tiktok"]').forEach(el => {
+                el.href = STORE_CONFIG.tiktokShopUrl;
+            });
+        });
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Interactive Dosage Tabs
+        function switchDosageTab(tabName) {
+            // Reset all tab buttons
+            document.querySelectorAll('.dosage-tab').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-lg', 'shadow-emerald-500/20');
+                btn.classList.add('bg-slate-800', 'text-slate-300', 'border', 'border-slate-700');
+            });
+
+            // Activate clicked tab button
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-slate-800', 'text-slate-300', 'border', 'border-slate-700');
+            activeBtn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-lg', 'shadow-emerald-500/20');
+
+            // Hide all panels
+            document.querySelectorAll('.dosage-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('grid');
+            });
+
+            // Show selected panel
+            const activePanel = document.getElementById(`panel-${tabName}`);
+            activePanel.classList.remove('hidden');
+            activePanel.classList.add('grid');
+        }
+
+        // 3. FAQ Accordion Toggle
+        function toggleFaq(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            const isHidden = content.classList.contains('hidden');
+
+            // Optional: Close other FAQs for clean accordion feel
+            for (let i = 1; i <= 4; i++) {
+                if (i !== id) {
+                    document.getElementById(`faq-content-${i}`).classList.add('hidden');
+                    document.getElementById(`faq-icon-${i}`).classList.remove('rotate-180');
+                }
+            }
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 4. Quick Order WhatsApp Modal Logic
+        const orderModal = document.getElementById('order-modal');
+        const variantSelect = document.getElementById('order-variant');
+        const qtyInput = document.getElementById('order-qty');
+        const totalDisplay = document.getElementById('order-total-display');
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        }
+
+        function updateTotalPrice() {
+            const selectedOption = variantSelect.options[variantSelect.selectedIndex];
+            const unitPrice = parseInt(selectedOption.getAttribute('data-price')) || 65000;
+            const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+            totalDisplay.textContent = formatRupiah(unitPrice * qty);
+        }
+
+        function openOrderModal(variantName, price) {
+            // Match dropdown option if exists
+            for (let i = 0; i < variantSelect.options.length; i++) {
+                if (variantSelect.options[i].value === variantName) {
+                    variantSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            qtyInput.value = 1;
+            updateTotalPrice();
+
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside dialog
+        orderModal.addEventListener('click', (e) => {
+            if (e.target === orderModal) {
+                closeOrderModal();
+            }
+        });
+
+        // Submit Form & Redirect to WhatsApp
+        function submitOrderToWhatsApp(e) {
+            e.preventDefault();
+            const variant = variantSelect.value;
+            const qty = qtyInput.value;
+            const payment = document.getElementById('order-payment').value;
+            const name = document.getElementById('order-name').value.trim();
+            const address = document.getElementById('order-address').value.trim();
+            const total = totalDisplay.textContent;
+
+            const message = 
+`Halo Admin *EssenBabonPremium*, saya mau pesan:
+
+• *Produk:* ${variant}
+• *Jumlah:* ${qty} pcs
+• *Total Estimasi:* ${total}
+• *Pembayaran:* ${payment}
+
+*Data Penerima:*
+• *Nama:* ${name}
+• *Alamat:* ${address}
+
+Mohon info ongkir & total tagihannya ya Min. Terima kasih! 🎣`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${wa.me//6281585576898}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            closeOrderModal();
+        }
+    </script>
+</body>
+</html>
